@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier Source — The Supplier Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe4;--surface:#fbf7ef;--ink:#14100d;--muted:#6b5a4c;--line:#d9c8ad;--accent:#3b2a1f;--btn:#14100d;--btnt:#f5efe4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100d;--surface:#1e1712;--ink:#f5efe4;--muted:#b9a891;--line:#3b2a1f;--accent:#d9c8ad;--btn:#d9c8ad;--btnt:#14100d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14100d;--surface:#1e1712;--ink:#f5efe4;--muted:#b9a891;--line:#3b2a1f;--accent:#d9c8ad;--btn:#d9c8ad;--btnt:#14100d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,10vw,5rem)}h2{font-size:clamp(2rem,7vw,3rem)}h3{font-size:1.5rem}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.4rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+nav{display:flex;gap:18px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--muted)}nav a.on{color:var(--ink);border-bottom:1px solid var(--accent)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;font:inherit;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:60px;background:var(--bg);flex-direction:column;padding:12px 20px 20px;border-bottom:1px solid var(--line);gap:0}nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid var(--line)}}
+.btn{display:inline-block;background:var(--btn);color:var(--btnt);padding:15px 28px;border:0;font:600 .85rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--accent)}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+section{padding:56px 0}
+.hero{padding:64px 0 40px}
+.hero p{max-width:540px;color:var(--muted);font-size:1.1rem}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.editorial{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:40px}
+.editorial div{aspect-ratio:3/4;border:1px solid var(--line)}
+.editorial div:nth-child(1){background:linear-gradient(160deg,#3b2a1f,#14100d)}
+.editorial div:nth-child(2){background:linear-gradient(160deg,#d9c8ad,#b59c78);margin-top:28px}
+.editorial div:nth-child(3){background:linear-gradient(160deg,#6b5a4c,#3b2a1f)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);padding:22px;cursor:pointer;text-decoration:none;display:block}
+.card .ph{height:110px;margin:-22px -22px 18px;background:linear-gradient(135deg,var(--line),var(--surface))}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:3px 9px;color:var(--muted);margin:0 6px 6px 0}
+.tag.warn{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+input,textarea{width:100%;padding:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:16px Inter,sans-serif;border-radius:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;background:none;border:1px solid var(--line);color:var(--ink);padding:10px 16px;font:inherit;font-size:.85rem;cursor:pointer;min-height:44px}
+.chip.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.note{border-left:2px solid var(--accent);padding:12px 16px;background:var(--surface);color:var(--muted);font-size:.9rem;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--muted);width:42%;padding-right:12px}
+.price{background:var(--surface);border:1px solid var(--accent);padding:32px 24px;max-width:460px}
+.price .big{font:500 4rem "Cormorant Garamond",serif;line-height:1}
+.price ul{padding-left:18px;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:500;min-height:32px}details p{color:var(--muted);margin:10px 0 0}
+.lock{margin-top:24px;text-align:center;padding:36px 20px;border:1px dashed var(--accent)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.85rem}
+.view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home">Atelier Source</a>
+<button class="menu" id="menu" aria-label="Menu">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#directory">Directory</a><a href="#pricing">Access</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="view" id="home">
+<div class="hero"><div class="eyebrow">The supplier directory</div>
+<h1>Find the makers behind the market.</h1>
+<p>A curated directory of fashion and wholesale suppliers across China, the UK and Europe. Handbags, clothing, shoes, jewellery and distributors. One payment, lifetime access.</p>
+<div class="row"><a class="btn" href="#pricing">Get lifetime access · £5.99</a><a class="btn alt" href="#directory">Preview the directory</a></div>
+<div class="editorial"><div></div><div></div><div></div></div></div>
+<section><div class="eyebrow">What’s inside</div><h2>Five categories. Three regions.</h2>
+<div class="grid" id="homecats"></div></section>
+<section><div class="eyebrow">Our standard</div><h2>Verified means verified.</h2>
+<p style="color:var(--muted);max-width:600px">Every entry shows what we have checked and when. Anything we haven’t confirmed is labelled <b>Unverified</b>. No replica or counterfeit branded goods. Ever.</p></section>
+</div>
+
+<div class="view" id="directory">
+<section><div class="eyebrow">Directory preview</div><h2>Browse suppliers</h2>
+<div class="note"><b>Template mode:</b> the entries below are empty placeholders showing the layout. No real supplier data is included until you research and add it.</div>
+<div class="tools"><input id="q" type="search" placeholder="Search by name, country or category" aria-label="Search"><div class="chips" id="chips"></div></div>
+<div class="grid" id="list"></div>
+<div class="lock"><h3>The full directory is members-only</h3><p style="color:var(--muted)">Unlock every supplier profile with a one-time payment.</p><a class="btn" href="#pricing">Unlock for £5.99</a></div></section>
+</div>
+
+<div class="view" id="profile"><section id="pbody"></section></div>
+
+<div class="view" id="pricing"><section><div class="eyebrow">Membership</div><h2>One payment. Yours for life.</h2>
+<div class="price"><div class="eyebrow">Edition 1 · Lifetime access</div><div class="big">£5.99</div>
+<ul><li>Full supplier directory, all 5 categories</li><li>Verification status and date on every entry</li><li>MOQ, shipping and contact details where confirmed</li><li>No subscription, no renewals</li></ul>
+<a class="btn" id="buy" href="#pricing">Buy now</a>
+<p style="font-size:.8rem;color:var(--muted)">Replace this button’s link with your checkout link (see setup notes).</p></div></section></div>
+
+<div class="view" id="about"><section><div class="eyebrow">About</div><h2>Sourcing, made clear.</h2>
+<p style="color:var(--muted);max-width:620px">Atelier Source exists to help new resellers and boutique founders find real suppliers without wading through noise. Each listing records what has been checked, what hasn’t, and when. We don’t list counterfeit goods, and we never claim a supplier is verified unless it has been.</p>
+<p style="color:var(--muted);max-width:620px">Directory information is for research. Always do your own checks, order samples first and understand import rules and duties before buying.</p></section></div>
+
+<div class="view" id="faq"><section><div class="eyebrow">FAQ</div><h2>Questions</h2>
+<details><summary>Is it a subscription?</summary><p>No. You pay once and keep access to the edition you bought.</p></details>
+<details><summary>What does “verified” mean?</summary><p>It means the specific checks listed on that entry were completed on the date shown. Unverified entries are clearly marked.</p></details>
+<details><summary>Do you sell replica or branded goods?</summary><p>No. Suppliers of counterfeit or replica products are excluded.</p></details>
+<details><summary>Will there be future editions?</summary><p>Possibly. Future editions may be sold separately.</p></details>
+<details><summary>Can I get a refund?</summary><p>Set your refund policy before launch and state it here.</p></details>
+<details><summary>Do suppliers guarantee quality or prices?</summary><p>No. We list suppliers; we don’t control them. Order samples first.</p></details></section></div>
+
+<div class="view" id="contact"><section><div class="eyebrow">Support</div><h2>Get in touch</h2>
+<div class="tools" style="max-width:520px"><input id="cn" placeholder="Your name"><input id="ce" type="email" placeholder="Your email"><textarea id="cm" rows="5" placeholder="How can we help?"></textarea>
+<button class="btn" id="send">Send message</button><p style="font-size:.8rem;color:var(--muted)">Opens your email app. Replace the address in the code with your own.</p></div></section></div>
+</main>
+<footer><div class="wrap">© Atelier Source · Independent directory. Not affiliated with any listed supplier.</div></footer>
+
+<script>
+var CATS=["Handbags","Clothing","Shoes","Jewellery","Wholesale"];
+var REG=["China","United Kingdom","Europe"];
+var DATA=[];var n=1;
+CATS.forEach(function(c,i){[0,1].forEach(function(k){DATA.push({id:n,name:"Template entry "+(n<10?"0":"")+n,country:REG[(i+k)%3],cat:c,site:"Not yet added",contact:"Not yet added",moq:"Not confirmed",ship:"Not confirmed",price:"Not confirmed",status:"Unverified",date:"Not yet verified",notes:"Placeholder row. Add only information you have personally checked."});n++;});});
+var cat="All",$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("homecats").innerHTML=CATS.map(function(c){return '<a class="card" href="#directory" data-c="'+c+'"><div class="ph"></div><h3>'+c+'</h3><span class="tag">China</span><span class="tag">UK</span><span class="tag">Europe</span></a>'}).join("");
+$("homecats").addEventListener("click",function(e){var a=e.target.closest("[data-c]");if(a)cat=a.dataset.c});
+function chips(){$("chips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+$("chips").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;draw()}});
+$("q").addEventListener("input",draw);
+function draw(){chips();var q=$("q").value.toLowerCase();
+var r=DATA.filter(function(d){return(cat==="All"||d.cat===cat)&&(d.name+d.country+d.cat).toLowerCase().indexOf(q)>-1});
+$("list").innerHTML=r.length?r.map(function(d){return '<a class="card" href="#s-'+d.id+'"><div class="ph"></div><span class="tag">'+esc(d.cat)+'</span><span class="tag">'+esc(d.country)+'</span><h3>'+esc(d.name)+'</h3><span class="tag warn">'+esc(d.status)+'</span></a>'}).join(""):'<p style="color:var(--muted)">No matches.</p>'}
+function profile(id){var d=DATA.filter(function(x){return x.id==id})[0];if(!d){location.hash="directory";return}
+var rows=[["Country",d.country],["Category",d.cat],["Official website",d.site],["Public contact",d.contact],["MOQ",d.moq],["Ships to",d.ship],["Price range",d.price],["Verification",d.status],["Last verified",d.date],["Notes",d.notes]];
+$("pbody").innerHTML='<a href="#directory" style="color:var(--muted)">← Back to directory</a><h2 style="margin-top:20px">'+esc(d.name)+'</h2><span class="tag warn">'+esc(d.status)+'</span><div class="note">Information shown as “Not confirmed” has not been checked. Do your own checks and order samples first.</div><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</table>'}
+function route(){var h=location.hash.slice(1)||"home";var v=h;
+if(h.indexOf("s-")===0){v="profile";profile(h.slice(2))}
+else if(!$(h)){v="home"}
+document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id===v)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+(v==="profile"?"directory":v))});
+if(v==="directory")draw();$("nav").classList.remove("open");window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+$("menu").addEventListener("click",function(){$("nav").classList.toggle("open")});
+$("send").addEventListener("click",function(){var s=encodeURIComponent("Support request from "+$("cn").value);var b=encodeURIComponent($("cm").value+"\n\nFrom: "+$("ce").value);location.href="mailto:YOUR-EMAIL-HERE?subject="+s+"&body="+b});
+</script>
+</body>
+</html>
